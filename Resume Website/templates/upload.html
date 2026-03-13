@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center pt-4">
+        <div class="col-lg-8 animate-up">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">Upload Your <span class="text-gradient">Resume</span></h2>
+                <p class="text-white">We accept PDF and DOCX formats up to 5MB. Let our AI do the heavy lifting.</p>
+            </div>
+            
+            <div class="glass-card">
+                <form action="{{ url_for('upload') }}" method="POST" enctype="multipart/form-data" id="uploadForm">
+                    <div class="upload-zone mb-4" id="dropZone" onclick="document.getElementById('resumeInput').click()">
+                        <div class="upload-icon">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                        </div>
+                        <h4 class="mb-2">Drag & Drop your resume here</h4>
+                        <p class="text-white mb-0">or click to browse from your computer</p>
+                        <p class="small text-white mt-2">(Supported: .pdf, .docx)</p>
+                        
+                        <input type="file" name="resume" id="resumeInput" accept=".pdf,.docx">
+                    </div>
+                    
+                    <div id="fileInfo" class="d-none text-center mb-4 p-3 rounded" style="background: rgba(46, 160, 67, 0.1); border: 1px solid var(--success);">
+                        <i class="fa-solid fa-file-circle-check text-success fs-4 mb-2"></i>
+                        <h5 class="mb-0 text-success" id="fileName">filename.pdf</h5>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary-custom px-5 py-3 fs-5 w-100" id="submitBtn" disabled>
+                            Analyze Now <i class="fa-solid fa-wand-magic-sparkles ms-2"></i>
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Loading overlay -->
+                <div id="loadingOverlay" class="d-none position-absolute top-0 start-0 w-100 h-100 rounded" style="background: var(--glass-bg); backdrop-filter: blur(5px); z-index: 10;">
+                    <div class="d-flex flex-column align-items-center justify-content-center h-100">
+                        <div class="spinner-border text-primary mb-3" style="width: 3rem; height: 3rem;" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <h4 class="text-gradient">AI is analyzing your resume...</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

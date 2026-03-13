@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-5 animate-up">
+        <div class="col-12 text-center">
+            <h2 class="display-5 fw-bold mb-3">Analysis <span class="text-gradient">Results</span></h2>
+            <p class="text-white">Here is what our AI found in your resume.</p>
+        </div>
+    </div>
+    
+    <div class="row g-4">
+        <!-- Score Card -->
+        <div class="col-lg-4 animate-up delay-1">
+            <div class="glass-card text-center h-100 d-flex flex-column justify-content-center">
+                <h4 class="mb-4">Overall Score</h4>
+                <div class="score-circle">
+                    <span class="score-text text-gradient">{{ results.score }}%</span>
+                </div>
+                <p class="text-white mt-4">
+                    {% if results.score >= 80 %}
+                        Excellent! Your resume is highly optimized.
+                    {% elif results.score >= 60 %}
+                        Good start, but room for improvement.
+                    {% else %}
+                        Needs significant updates.
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+        
+        <!-- Job Roles Card -->
+        <div class="col-lg-8 animate-up delay-2">
+            <div class="glass-card h-100">
+                <h4 class="mb-4"><i class="fa-solid fa-briefcase text-warning me-2"></i> Top Matched Roles</h4>
+                {% if results.roles %}
+                    <ul class="list-group list-group-flush" style="background: transparent;">
+                        {% for role in results.roles %}
+                            <li class="list-group-item bg-transparent text-primary py-3 border-secondary d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5">{{ role }}</span>
+                                <span class="badge bg-primary rounded-pill">Match</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <div class="alert alert-warning">
+                        Not enough skills detected to match a specific role.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Skills Card -->
+        <div class="col-12 animate-up delay-3">
+            <div class="glass-card">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4 class="mb-0"><i class="fa-solid fa-code text-success me-2"></i> Extracted Skills ({{ results.skills|length }})</h4>
+                </div>
+                
+                {% if results.skills %}
+                    <div class="d-flex flex-wrap">
+                        {% for skill in results.skills %}
+                            <span class="skill-tag"><i class="fa-solid fa-check me-1"></i> {{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted">No specific technical skills were extracted. Ensure your terminology matches industry standards.</p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="col-12 mt-5 text-center animate-up delay-3">
+            <a href="{{ url_for('suggestions') }}" class="btn btn-primary-custom px-5 py-3 fs-5 me-3">
+                View Suggestions <i class="fa-solid fa-lightbulb ms-2"></i>
+            </a>
+            <a href="{{ url_for('upload') }}" class="btn btn-outline-secondary px-5 py-3 fs-5 rounded-pill">
+                Upload Another <i class="fa-solid fa-rotate-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Simple script to animate the score circle
+    document.addEventListener('DOMContentLoaded', function() {
+        const score = {{ results.score }};
+        const circle = document.querySelector('.score-circle');
+        let currentStatus = 0;
+        
+        const interval = setInterval(() => {
+            currentStatus++;
+            // Calculate color based on score
+            let color = 'var(--danger)'; // red
+            if (currentStatus > 40) color = 'var(--warning)'; // yellow
+            if (currentStatus > 70) color = 'var(--success)'; // green
+            
+            circle.style.background = `conic-gradient(${color} ${currentStatus}%, transparent 0)`;
+            if(currentStatus >= score) clearInterval(interval);
+        }, 15);
+    });
+</script>
+{% endblock %}
